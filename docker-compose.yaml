@@ -405,17 +405,17 @@ services:
             "Claims": [
               {
                 "Type": "name",
-                "Value": "John Doe",
+                "Value": "Sahil",
                 "ValueType": "string",
               },
               {
                 "Type": "email",
-                "Value": "john.doe@example.com",
+                "Value": "8fdf5126-c5e0-4cee-ae52-421ece29b8f9@workadventure.localhost",
                 "ValueType": "string"
               },
               {
                 "Type": "tags",
-                "Value": "[\"admin\"]",
+                "Value": "[\"hacking\"]",
                 "ValueType": "json"
               },
             ]
