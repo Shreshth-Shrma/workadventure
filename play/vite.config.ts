@@ -83,7 +83,7 @@ export default defineConfig(({ mode }) => {
             },
         },
         optimizeDeps: {
-            include: ["olm"],
+            include: ["@matrix-org/olm"],
             exclude: ["svelte-modals"],
             esbuildOptions: {
                 define: {
