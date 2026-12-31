@@ -1,0 +1,66 @@
+services:
+  reverse-proxy:
+    ports:
+      - "80:80"
+      - "443:443"
+    command:
+      - --api.insecure=true
+      - --providers.docker
+      - --entryPoints.web.address=:80
+      - --entryPoints.websecure.address=:443
+      - --providers.docker.exposedbydefault=false
+      - --providers.file.filename=/etc/traefik/dynamic.yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+     
+    
+  maps:
+    volumes:
+      - ./apache-cors.conf:/etc/apache2/conf-enabled/zz-suaseclab-cors.conf:ro
+      - ../maps:/var/www/html
+    labels:
+      traefik.http.routers.maps.entryPoints: web,websecure,traefik
+      traefik.http.routers.maps.tls: "true"
+
+  play:
+    environment:
+      ALLOWED_CORS_ORIGIN: "http://play.workadventure.localhost"
+      FRONT_URL: "http://play.workadventure.localhost"
+      PUSHER_URL: "http://play.workadventure.localhost"
+      VITE_URL: "http://front.workadventure.localhost"
+      STARTUP_COMMAND_2: ""
+      ADMIN_API_URL: ""
+    labels:
+      traefik.http.routers.front.tls: "true"
+      traefik.http.routers.play.tls: "true"
+      traefik.http.routers.play-ws.tls: "true"
+
+  back:
+    environment:
+      STARTUP_COMMAND_2: ""
+      ADMIN_API_URL: ""
+    
+
+    labels:
+      traefik.http.routers.back.entryPoints: web,websecure
+      traefik.http.routers.back.tls: "true"
+
+  map-storage:
+    environment:
+      STARTUP_COMMAND_2: ""
+    labels:
+      traefik.http.routers.map-storage.entryPoints: web,websecure
+      traefik.http.routers.map-storage.tls: "true"
+      traefik.http.routers.map-storage-ui.entryPoints: web,websecure
+      traefik.http.routers.map-storage-ui.tls: "true"
+
+  uploader:
+    environment:
+      STARTUP_COMMAND_1: ""
+    labels:
+      traefik.http.routers.uploader.entryPoints: web,websecure
+      traefik.http.routers.uploader.tls: "true"
+
+  messages:
+    environment:
+      STARTUP_COMMAND_1: ""
