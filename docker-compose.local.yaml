@@ -12,7 +12,8 @@ services:
       - --providers.file.filename=/etc/traefik/dynamic.yaml
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-     
+      - ./certs:/certs:ro
+      - ./traefik/dynamic.yaml:/etc/traefik/dynamic.yaml:ro
     
   maps:
     volumes:
@@ -24,10 +25,10 @@ services:
 
   play:
     environment:
-      ALLOWED_CORS_ORIGIN: "http://play.workadventure.localhost"
-      FRONT_URL: "http://play.workadventure.localhost"
-      PUSHER_URL: "http://play.workadventure.localhost"
-      VITE_URL: "http://front.workadventure.localhost"
+      ALLOWED_CORS_ORIGIN: "https://play.workadventure.localhost"
+      FRONT_URL: "https://play.workadventure.localhost"
+      PUSHER_URL: "https://play.workadventure.localhost"
+      VITE_URL: "https://front.workadventure.localhost"
       STARTUP_COMMAND_2: ""
       ADMIN_API_URL: ""
     labels:
@@ -38,8 +39,11 @@ services:
   back:
     environment:
       STARTUP_COMMAND_2: ""
+      NODE_EXTRA_CA_CERTS: /usr/local/share/ca-certificates/mkcert-rootCA.pem
       ADMIN_API_URL: ""
-    
+    volumes:
+      - ./certs/mkcert-rootCA.pem:/usr/local/share/ca-certificates/mkcert-rootCA.pem:ro
+ 
 
     labels:
       traefik.http.routers.back.entryPoints: web,websecure
