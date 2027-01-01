@@ -1,12 +1,10 @@
 services:
   reverse-proxy:
     ports:
-      - "80:80"
       - "443:443"
     command:
       - --api.insecure=true
       - --providers.docker
-      - --entryPoints.web.address=:80
       - --entryPoints.websecure.address=:443
       - --providers.docker.exposedbydefault=false
       - --providers.file.filename=/etc/traefik/dynamic.yaml
@@ -30,7 +28,7 @@ services:
       PUSHER_URL: "https://play.workadventure.localhost"
       VITE_URL: "https://front.workadventure.localhost"
       STARTUP_COMMAND_2: ""
-      ADMIN_API_URL: ""
+      ADMIN_API_URL: "http://admin"
     labels:
       traefik.http.routers.front.tls: "true"
       traefik.http.routers.play.tls: "true"
@@ -40,7 +38,7 @@ services:
     environment:
       STARTUP_COMMAND_2: ""
       NODE_EXTRA_CA_CERTS: /usr/local/share/ca-certificates/mkcert-rootCA.pem
-      ADMIN_API_URL: ""
+      ADMIN_API_URL: "http://admin"
     volumes:
       - ./certs/mkcert-rootCA.pem:/usr/local/share/ca-certificates/mkcert-rootCA.pem:ro
  
